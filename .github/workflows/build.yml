@@ -15,6 +15,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x make.sh
+          ./make.sh get_tools
           ./make.sh keygen
           ./make.sh build webapk.conf
           ls -la *.apk
