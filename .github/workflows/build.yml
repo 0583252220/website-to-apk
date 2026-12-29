@@ -15,7 +15,10 @@ jobs:
       - name: Build APK
         run: |
           chmod +x make.sh
-          ./make.sh get_tools
+          echo "SDK=$ANDROID_SDK_ROOT $ANDROID_HOME"
+          ls "$ANDROID_SDK_ROOT/cmdline-tools"
+          ln -s "$ANDROID_SDK_ROOT/cmdline-tools/latest" cmdline-tools
+          ls cmdline-tools/bin
           ./make.sh keygen
           ./make.sh build webapk.conf
           ls -la *.apk
