@@ -28,5 +28,5 @@ jobs:
           ls -la *.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: chi-guide-apk
+          name: arabic-songs-apk
           path: '*.apk'
