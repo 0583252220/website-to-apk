@@ -12,6 +12,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Make oud icon
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 make_icon.py
+          ls -la icon.png
       - name: Build APK
         run: |
           chmod +x make.sh
@@ -29,4 +34,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: arabic-songs-apk
-          path: '*.apk'
+          path: |
+            *.apk
+            icon.png
